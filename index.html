@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jairo Rodríguez Padilla</title>
-<meta name="claude:search" content="A simple academic personal homepage for a researcher in computational cardiology, with sections for biography, current and past research interests, publications, education, experience, grants, teaching and contact. Clean single-column layout with a top navigation bar and a colorblind-safe blue palette, like a university faculty profile page.">
+<meta name="claude:search" content="A simple academic personal homepage for a researcher in computational cardiology, with sections for biography, current and past research interests, publications, education, experience, grants, teaching and contact. Tabbed layout: a top bar of tabs shows one section at a time under a name header and a colorblind-safe blue palette, like a university faculty profile page.">
 <meta name="description" content="Jairo Rodríguez Padilla, postdoctoral researcher at IHU Liryc (Bordeaux): cardiac digital twins, computational modelling and numerical methods.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,7 +37,13 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none}
 nav ul{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0}
 nav ul a{display:inline-block;padding:10px 0;color:var(--muted);text-decoration:none;font-size:15px}
-nav ul a:hover{color:var(--ink);text-decoration:underline}
+nav ul a:hover{color:var(--ink)}
+nav ul a{padding:16px 2px 13px;border-bottom:3px solid transparent}
+nav ul a[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.js main section{display:none}
+.js main section.on{display:block;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.js main section.on{animation:none}}
 
 header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
 header .wrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:36px;align-items:center}
@@ -48,7 +54,7 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.05}
 .affil{margin:2px 0 0;color:var(--muted)}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
 
-section{padding:44px 0;border-bottom:1px solid var(--line)}
+section{padding:44px 0 56px}
 section .wrap{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px}
 h2{font-size:24px}
 .body>*:first-child{margin-top:0}
@@ -83,7 +89,7 @@ h2{font-size:24px}
 .contact dt{color:var(--muted)}
 .contact dd{margin:0;overflow-wrap:anywhere}
 
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
 
 @media (max-width:680px){
   header{padding:36px 0 28px}
@@ -99,9 +105,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 </head>
 <body>
 
+<script>document.documentElement.classList.add('js')</script>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Jairo Rodríguez Padilla</a>
+    <a class="brand" href="#about">Jairo Rodríguez Padilla</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
@@ -287,6 +294,22 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <footer>
   <div class="wrap">© 2026 Jairo Rodríguez Padilla · Last updated December 2026</div>
 </footer>
+
+<script>
+{
+  const secs=[...document.querySelectorAll('main section')];
+  const tabs=[...document.querySelectorAll('nav ul a')];
+  const show=()=>{
+    const id=location.hash.slice(1);
+    const cur=secs.find(s=>s.id===id)||secs[0];
+    secs.forEach(s=>s.classList.toggle('on',s===cur));
+    tabs.forEach(a=>a.getAttribute('href')==='#'+cur.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    if(id) window.scrollTo(0,0);
+  };
+  window.addEventListener('hashchange',show);
+  show();
+}
+</script>
 
 </body>
 </html>
