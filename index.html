@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jairo Rodríguez Padilla</title>
+<meta name="claude:search" content="A simple academic personal homepage for a researcher in computational cardiology, with sections for biography, current and past research interests, publications, education, experience, grants, teaching and contact. Clean single-column layout with a top navigation bar and a colorblind-safe blue palette, like a university faculty profile page.">
+<meta name="description" content="Jairo Rodríguez Padilla, postdoctoral researcher at IHU Liryc (Bordeaux): cardiac digital twins, computational modelling and numerical methods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, formal, like a well-set faculty page
+   IDEA: a printed CV turned into a quiet web page
+   PICTURE: name and portrait block; content is the picture
+   COLOUR and TYPE: white / near-black with Okabe-Ito blue (#0072B2), colorblind safe; meaning never carried by colour alone. Source Serif 4 headings, Inter body
+   LAYOUT: one readable column, sticky nav, sections with a left label column on wide screens */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#101418);
+  --ink:light-dark(#1a1d21,#e8eaed);
+  --muted:light-dark(#555f69,#a3adb6);
+  --line:light-dark(#e2e6ea,#2b3239);
+  --accent:light-dark(#0067a3,#56b4e9);
+  --soft:light-dark(#eef5fa,#16222c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(5vw,20px)}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:56px}
+nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:10px 0;color:var(--muted);text-decoration:none;font-size:15px}
+nav ul a:hover{color:var(--ink);text-decoration:underline}
+
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:36px;align-items:center}
+.photo{width:150px;height:150px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-family:"Source Serif 4",Georgia,serif;font-size:48px;color:var(--accent)}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05}
+.role{margin:10px 0 0;font-size:18px}
+.affil{margin:2px 0 0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+section .wrap{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px}
+h2{font-size:24px}
+.body>*:first-child{margin-top:0}
+.body p{margin:0 0 14px;max-width:68ch}
+.sub{font-size:14px;font-weight:600;color:var(--muted);margin:28px 0 12px}
+.sub:first-child{margin-top:0}
+
+.interests{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.interests li{padding-left:16px;border-left:3px solid var(--line)}
+.interests li.now{border-left-color:var(--accent)}
+.interests strong{display:block;font-weight:600}
+.interests span{color:var(--muted);font-size:15.5px}
+
+.entries{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.entry .when{color:var(--muted);font-size:15px;white-space:nowrap;text-align:right}
+.entry .what{font-weight:600}
+.entry .where,.entry .note{grid-column:1/-1;color:var(--muted);font-size:15.5px}
+
+.pubs{margin:0;padding-left:22px;display:grid;gap:14px;font-size:15.5px}
+.pubs li::marker{color:var(--muted)}
+.pubs .t{font-weight:600}
+.pubs .me{font-weight:600;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}
+.pubs .v{font-style:italic}
+.tag{display:inline-block;font-size:13px;line-height:1.6;padding:0 8px;margin-left:4px;border:1px solid currentColor;border-radius:999px;text-decoration:none;white-space:nowrap}
+
+.plain{margin:0;padding-left:20px;display:grid;gap:10px}
+.plain li::marker{color:var(--muted)}
+.plain .m{color:var(--muted)}
+
+.contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0}
+.contact dt{color:var(--muted)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+
+@media (max-width:680px){
+  header{padding:36px 0 28px}
+  header .wrap{grid-template-columns:1fr;gap:20px}
+  .photo{width:110px;height:110px;font-size:36px}
+  section{padding:32px 0}
+  section .wrap{grid-template-columns:1fr;gap:14px}
+  .entry{grid-template-columns:1fr}
+  .entry .when{text-align:left;order:-1}
+  nav ul{gap:0 14px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Jairo Rodríguez Padilla</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <!-- To use a photo: put photo.jpg next to this file and replace "JR" with <img src="photo.jpg" alt="Jairo Rodríguez Padilla"> -->
+    <div class="photo" aria-hidden="true">JR</div>
+    <div>
+      <h1>Jairo Rodríguez Padilla</h1>
+      <p class="role">Postdoctoral researcher in computational cardiology</p>
+      <p class="affil">Phyba team · IHU Liryc, Fondation Bordeaux Université · Pessac, France</p>
+      <ul class="links">
+        <li><a href="mailto:jairo.rodriguez-padilla@ihu-liryc.fr">Email</a></li>
+        <li><a href="cv.pdf">CV (PDF)</a></li>
+        <li><a href="https://scholar.google.com/citations?user=C4FjLLUAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-2013-1898">ORCID</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="body">
+      <p>I am a mathematician working in computational cardiology. I build and personalise mathematical models of the heart's electrical and mechanical activity, with the goal of creating <strong>cardiac digital twins</strong>: patient-specific simulations that can help predict arrhythmias and guide therapy.</p>
+      <p>I am currently a postdoctoral researcher at IHU Liryc in Bordeaux, in the Phyba team led by Dr. Maxime Sermesant, working on the MediTwin project on digital twins for sudden cardiac death. Before that, I was a postdoctoral researcher in the Epione team at Inria Université Côte d'Azur (2021–2026) and in the modelling team of Dr. Edward Vigmond at IHU Liryc (2018–2021).</p>
+      <p>I hold a Ph.D. in Mathematics from the University of Sonora, Mexico, with a research stay at the Georgia Institute of Technology. I am qualified by the CNU in sections 26 (applied mathematics) and 61 (computer engineering and signal processing).</p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research interests</h2>
+    <div class="body">
+      <p class="sub">Current</p>
+      <ul class="interests">
+        <li class="now"><strong>Cardiac digital twins</strong><span>Patient- and subject-specific electromechanical heart models, with applications to sudden cardiac death, infarct-related ventricular tachycardia and in silico clinical trials.</span></li>
+        <li class="now"><strong>Model personalisation</strong><span>Data-driven calibration of electrophysiological and mechanical parameters from imaging and electrical recordings, including cardiac resynchronisation therapy and myocardial stiffness estimation.</span></li>
+        <li class="now"><strong>Hybrid AI and biophysical modelling</strong><span>Combining machine learning, such as graph neural networks, with physics-based models for fast predictions.</span></li>
+        <li class="now"><strong>GPU computing for cardiac simulation</strong><span>Reduced models and lattice-Boltzmann approaches on image voxels to simulate atrial arrhythmias efficiently.</span></li>
+      </ul>
+      <p class="sub">Past</p>
+      <ul class="interests">
+        <li><strong>Cardiac mapping and intramural arrhythmias</strong><span>Unipolar signals near scar tissue, conduction velocity on mapping surfaces, and the effect of septal fibre orientation on electromechanical function (2018–2021).</span></li>
+        <li><strong>Scroll waves in reaction–diffusion systems</strong><span>Numerical study of three-dimensional scroll waves and their interactions in cardiac dynamics (Ph.D., 2012–2017).</span></li>
+        <li><strong>Spectral methods for cardiac wave equations</strong><span>Chebyshev pseudospectral and multidomain methods for wave propagation with anisotropy.</span></li>
+        <li><strong>Geometry of Hamiltonian systems</strong><span>Three-dimensional Hamiltonian systems (M.Sc., 2010–2012).</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <div class="body">
+      <p>For a complete and up-to-date list, see my <a href="https://scholar.google.com/citations?user=C4FjLLUAAAAJ&amp;hl=en">Google Scholar profile</a>.</p>
+
+      <p class="sub">Journal articles</p>
+      <ol class="pubs" reversed>
+        <li><span class="me">Rodríguez Padilla, J.</span>, Cedilnik, N., Ly, B., Wright, G. A., Pop, M., &amp; Sermesant, M. (2026). <span class="t">Subject-specific data-driven parameterization of preclinical 3D MRI-based heart models using an efficient algorithm to predict infarct-related tachycardia.</span> <span class="v">Chaos: An Interdisciplinary Journal of Nonlinear Science</span>, 36(9). <a class="tag" href="https://doi.org/10.1063/5.0336480">DOI</a></li>
+        <li>Villar Valero, J., <span class="me">Rodríguez Padilla, J.</span>, Cedilnik, N., Ly, B., Gomez, J. F., Sermesant, M., Pop, M., &amp; Trenor, B. <span class="t">In silico predictions of action potential propagation in doxorubicin cardiotoxicity: A parametric study using preclinical 3D magnetic resonance imaging-based fibrotic left ventricle models.</span> <span class="v">The Journal of Physiology</span>. <a class="tag" href="https://doi.org/10.1113/JP288819">DOI</a></li>
+        <li>Das, S. K., Hawson, J., Koh, Y., …, <span class="me">Rodríguez Padilla, J.</span>, …, Lee, G., &amp; Anderson, R. D. (2024). <span class="t">Left ventricular summit arrhythmias: State-of-the-art review of anatomy, mapping, and ablation strategies.</span> <span class="v">JACC: Clinical Electrophysiology</span>, 10(11), 2516–2539. <a class="tag" href="https://doi.org/10.1016/j.jacep.2024.09.008">DOI</a></li>
+        <li>Cabanis, P., Magat, J., <span class="me">Rodríguez Padilla, J.</span>, et al. (2023). <span class="t">Cardiac structure discontinuities revealed by ex-vivo microstructural characterization: A focus on the basal inferoseptal left ventricle region.</span> <span class="v">Journal of Cardiovascular Magnetic Resonance</span>, 25, 78. <a class="tag" href="https://doi.org/10.1186/s12968-023-00989-y">DOI</a></li>
+        <li>Petras, A., Gsell, M. A., Augustin, C. M., <span class="me">Rodríguez Padilla, J.</span>, Jung, A., Strocchi, M., …, &amp; Vigmond, E. J. (2023). <span class="t">Mechanoelectric effects in healthy cardiac function and under left bundle branch block pathology.</span> <span class="v">Computers in Biology and Medicine</span>, 156, 106696. <a class="tag" href="https://doi.org/10.1016/j.compbiomed.2023.106696">DOI</a></li>
+        <li><span class="me">Rodríguez Padilla, J.</span>, Anderson, R. D., Joens, C., Masse, S., Bhaskaran, A., Niri, A., Lai, P., Azam, M. A., Lee, G., Vigmond, E., &amp; Nanthakumar, K. (2023). <span class="t">Orientation of conduction velocity vectors on cardiac mapping surfaces.</span> <span class="v">Europace</span>. <a class="tag" href="https://doi.org/10.1093/europace/euac259">DOI</a></li>
+        <li><span class="me">Rodríguez Padilla, J.</span>, Petras, A., Magat, J., Bayer, J., …, &amp; Vigmond, E. (2022). <span class="t">Impact of intraventricular septal fiber orientation on cardiac electromechanical function.</span> <span class="v">American Journal of Physiology – Heart and Circulatory Physiology</span>, 322(6), H936–H952. <a class="tag" href="https://doi.org/10.1152/ajpheart.00050.2022">DOI</a></li>
+        <li><span class="me">Rodríguez Padilla, J.</span>, Anderson, R. D., Joens, C., Masse, S., Bhaskaran, A., Magtibay, K., et al. (2022). <span class="t">On the electrophysiology and mapping of intramural arrhythmic focus.</span> <span class="v">Circulation: Arrhythmia and Electrophysiology</span>, 15(5). <a class="tag" href="https://doi.org/10.1161/CIRCEP.121.010384">DOI</a></li>
+        <li><span class="me">Rodríguez Padilla, J.</span>, &amp; Olmos-Liceaga, D. <span class="t">Numerical solutions of equations of cardiac wave propagation based on Chebyshev pseudospectral methods.</span> <span class="v">Mathematics and Computers in Simulation</span>. <a class="tag" href="https://doi.org/10.1016/j.matcom.2018.03.013">DOI</a></li>
+        <li><span class="me">Rodríguez Padilla, J.</span>, &amp; Olmos-Liceaga, D. (2017). <span class="t">Chebyshev multidomain pseudospectral method to solve cardiac wave equations with rotational anisotropy.</span> <span class="v">International Journal of Modeling, Simulation, and Scientific Computing</span>. <a class="tag" href="https://doi.org/10.1142/S1793962318500253">DOI</a></li>
+      </ol>
+
+      <p class="sub">Under review</p>
+      <ol class="pubs">
+        <li><span class="me">Rodríguez Padilla, J.</span>, Ferrario, C., Desrues, G., &amp; Sermesant, M. <span class="t">Automated personalization of electromechanical heart models for CRT and myocardial stiffness estimation.</span> Book chapter, <span class="v">Biomechanics of the Heart</span>. In revision.</li>
+      </ol>
+
+      <p class="sub">Peer-reviewed conference proceedings</p>
+      <ol class="pubs" reversed>
+        <li><span class="me">Rodríguez Padilla, J.</span>, Silva, R., Ly, B., Pop, M., &amp; Sermesant, M. (2025). <span class="t">In silico assessment of arrhythmia inducibility dependence on stimulus location using high resolution MR-based infarcted heart models.</span> <span class="v">Functional Imaging and Modeling of the Heart (FIMH 2025)</span>. <a class="tag" href="https://doi.org/10.1007/978-3-031-94559-5_9">DOI</a></li>
+        <li>Al-Ali, <span class="me">Rodríguez Padilla, J.</span>, Sermesant, M., &amp; Balelli. (2025). <span class="t">Cardiac electromechanical model sensitivity analysis using causal discovery.</span> <span class="v">FIMH 2025</span>. <a class="tag" href="https://doi.org/10.1007/978-3-031-94559-5_31">DOI</a></li>
+        <li>Ferrario, <span class="me">Rodríguez Padilla, J.</span>, Venet, Villemain, &amp; Sermesant, M. (2025). <span class="t">Myocardial active stiffness estimation using ultrafast ultrasound and reduced modelling for patient-specific simulations.</span> <span class="v">FIMH 2025</span>. <a class="tag" href="https://doi.org/10.1007/978-3-031-94562-5_5">DOI</a></li>
+        <li>Morier, <span class="me">Rodríguez Padilla, J.</span>, Gallinari, &amp; Sermesant, M. (2025). <span class="t">Learning cardiac electrophysiology with graph neural networks for fast data-driven personalised prediction.</span> <span class="v">FIMH 2025</span>. <a class="tag" href="https://doi.org/10.1007/978-3-031-94559-5_13">DOI</a></li>
+        <li><span class="me">Rodríguez Padilla, J.</span>, Silva, R., Ly, B., Pop, M., &amp; Sermesant, M. (2024). <span class="t">Personalisation of action potentials based on activation recovery intervals in post infarcted pigs: A simulation study.</span> <span class="v">Computing in Cardiology (CinC 2024)</span>, 51. <a class="tag" href="https://inria.hal.science/hal-04840667v1">HAL</a></li>
+        <li>Silva, R., <span class="me">Rodríguez Padilla, J.</span>, Pop, M., &amp; Sermesant, M. (2024). <span class="t">Automatic analysis of activation recovery interval in heterogeneous fibrotic tissue from chronically infarcted swine.</span> <span class="v">Computing in Cardiology (CinC 2024)</span>, 51. <a class="tag" href="https://hal.science/hal-04693691v2">HAL</a></li>
+        <li>Villar-Valero, J., <span class="me">Rodríguez Padilla, J.</span>, Ly, B., Gomez, J. F., Pop, M., Trenor, B., &amp; Sermesant, M. (2024). <span class="t">Exploring chemotherapy-induced cardiotoxicity combining a 3D computational model and preclinical cardiac imaging data.</span> <span class="v">STACOM 2024, held with MICCAI 2024</span>. <a class="tag" href="https://doi.org/10.1007/978-3-031-87756-8_7">DOI</a></li>
+      </ol>
+
+      <p class="sub">Theses</p>
+      <ol class="pubs">
+        <li><span class="me">Rodríguez Padilla, J.</span> (2017). <span class="t">Numerical solutions of the scroll wave type on reaction–diffusion systems: Applications to cardiac dynamics.</span> Ph.D. thesis, University of Sonora.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="body">
+      <ul class="entries">
+        <li class="entry"><span class="what">Ph.D. in Mathematics</span><span class="when">2012 – 2017</span>
+          <span class="where">University of Sonora, Mexico</span>
+          <span class="note">Thesis: Numerical solutions of the scroll wave type on reaction–diffusion systems: applications to cardiac dynamics. Advisors: Dr. Daniel Olmos Liceaga and Dr. Flavio Fenton. Includes a one-year research stay at the Georgia Institute of Technology, Atlanta, USA (2014–2015).</span></li>
+        <li class="entry"><span class="what">M.Sc. in Mathematics</span><span class="when">2010 – 2012</span>
+          <span class="where">University of Sonora, Mexico</span>
+          <span class="note">Thesis: Geometría de sistemas Hamiltonianos en tres dimensiones. Advisor: Dr. Yury Vorobev.</span></li>
+        <li class="entry"><span class="what">B.Sc. in Mathematics</span><span class="when">2007 – 2010</span>
+          <span class="where">University of Sonora, Mexico</span>
+          <span class="note">Thesis: El álgebra y la geometría de los cuaternios y aplicaciones. Advisor: Dr. Guillermo Dávila Rascón.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="body">
+      <p class="sub">Research positions</p>
+      <ul class="entries">
+        <li class="entry"><span class="what">Postdoctoral researcher, IHU Liryc, Fondation Bordeaux Université</span><span class="when">2026 – present</span>
+          <span class="where">Phyba team, with Dr. Maxime Sermesant. MediTwin project: cardiac digital twins for sudden cardiac death.</span></li>
+        <li class="entry"><span class="what">Postdoctoral researcher, Centre Inria d'Université Côte d'Azur</span><span class="when">2021 – 2026</span>
+          <span class="where">Epione team, with Dr. Maxime Sermesant. SimCardioTest (EU H2020, in silico clinical trials) and Chronicardio (ANR, chronic non-ischemic cardiomyopathies) projects.</span></li>
+        <li class="entry"><span class="what">Postdoctoral researcher, Université de Bordeaux, IHU Liryc</span><span class="when">2018 – 2021</span>
+          <span class="where">Modelling team, with Dr. Edward Vigmond. Funded by the Fédération Française de Cardiologie: unipolar signals near scar tissue in the ventricles.</span></li>
+      </ul>
+
+      <p class="sub">Grants and awards</p>
+      <ul class="plain">
+        <li>IHU Liryc Internal Call 2024, project ATSIM-LBM: GPU-based simulation of atrial arrhythmias on image voxels. <span class="m">€25,000, 2025, principal investigator.</span></li>
+        <li>ANR PEPR Chronicardio 2023, Work Package 4: Digital twin and predictive models. <span class="m">€1.8 million, Inria team member, grant writing and project design.</span></li>
+        <li>Lefoulon Delalande grant: Classification des signaux électriques pour guider l'ablation des arythmies. <span class="m">€50,000, 2020, principal investigator.</span></li>
+        <li>CONAHCyT grant for a one-year research stay at the Georgia Institute of Technology. <span class="m">2014.</span></li>
+        <li>Distinguished student, University of Sonora. <span class="m">2011.</span></li>
+      </ul>
+
+      <p class="sub">Teaching</p>
+      <ul class="plain">
+        <li>Course on cardiac digital twins, M1 Technologies Médicales et de Santé, ISEN Yncréa Ouest, Caen. <span class="m">2024, 2025, 2026.</span></li>
+        <li>Instructor, Heart modelling and numerical simulation summer school, IHU Liryc, Bordeaux; workshop on the open-source software OASIS and SOFA, VPH Conference, Porto. <span class="m">2022.</span></li>
+        <li>Assistant teaching professor, University of Sonora: algorithm design, GPU parallel programming (CUDA C, OpenACC), advanced linear algebra, modern algebra and more. <span class="m">2016 – 2018.</span></li>
+        <li>Lecturer, Kino University and University of Sonora, Hermosillo: calculus, discrete mathematics, mathematical logic. <span class="m">2011 – 2016.</span></li>
+      </ul>
+
+      <p class="sub">Service and outreach</p>
+      <ul class="plain">
+        <li>Doctoral thesis jury member: Georgia Institute of Technology (2025) and Universidad de Navarra (2019).</li>
+        <li>Organising committee member, Chronicardio project, PEPR Santé Numérique. <span class="m">2023 – present.</span></li>
+        <li>Public talks on cardiac digital twins at Fête de la science, the World Artificial Intelligence Cannes Festival and Journée mondiale du cœur. <span class="m">2021 – 2024.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="body">
+      <dl class="contact">
+        <dt>Email</dt><dd><a href="mailto:jairo.rodriguez-padilla@ihu-liryc.fr">jairo.rodriguez-padilla@ihu-liryc.fr</a></dd>
+        <dt>Office</dt><dd>IHU Liryc, Hôpital Xavier Arnozan<br>Avenue du Haut Lévêque, 33604 Pessac, France</dd>
+        <dt>Profiles</dt><dd><a href="https://scholar.google.com/citations?user=C4FjLLUAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://orcid.org/0000-0002-2013-1898">ORCID 0000-0002-2013-1898</a></dd>
+        <dt>Languages</dt><dd>Spanish (native), English (fluent), French (C1 spoken, B2 written)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jairo Rodríguez Padilla · Last updated December 2026</div>
+</footer>
+
+</body>
+</html>
